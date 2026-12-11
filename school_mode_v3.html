@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080d18"><title>School Mode 3.0</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#20395e,#080d18 62%);color:#f4f7ff;font:16px system-ui;padding:18px 14px 40px}
+main{max-width:650px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;color:#b9c9e2;font-size:12px;letter-spacing:1.5px}.tag{border:1px solid #30415e;border-radius:30px;padding:7px 10px}
+h1{font-size:33px;line-height:1.1;margin:26px 0 8px}.muted,.note{color:#a5b2c8;line-height:1.5}.card{background:linear-gradient(145deg,#17243a,#101827);border:1px solid #293954;border-radius:21px;padding:17px;margin:14px 0}
+.status{display:flex;align-items:center;gap:13px}.orb{width:52px;height:52px;display:grid;place-items:center;border-radius:17px;background:#263650;font-size:24px}.active .orb{background:#124333}.active h2{color:#39d99a}.status h2{font-size:19px;margin:0 0 4px}.status p{font-size:13px;margin:0;color:#a5b2c8}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:16px 0}.metric{background:#0a1322;border:1px solid #293954;border-radius:14px;padding:12px}.metric small{display:block;color:#a5b2c8}.metric strong{font-size:18px}
+button{width:100%;padding:13px 14px;margin-top:9px;border:0;border-radius:13px;background:#438cff;color:white;font-weight:750;font-size:15px}button.secondary{background:#263650}button.green{background:#16875f}button.outline{background:transparent;border:1px solid #354866;color:#e5edfa}
+label{display:block;color:#d1dced;margin:14px 0 7px;font-size:14px}input,select{width:100%;background:#0a1322;border:1px solid #354866;border-radius:12px;color:#fff;padding:12px;font:inherit}input[type=range]{padding:0;accent-color:#8dbbff}input[type=checkbox]{width:19px;height:19px;accent-color:#438cff}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.note{font-size:12px}.msg{font-size:13px;color:#ffd58c;line-height:1.5;margin-top:11px;min-height:18px}
+.apps{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.app{background:#0a1322;border:1px solid #293954;border-radius:13px;padding:11px;display:flex;gap:8px;align-items:center;font-size:13px}.app input{flex:0 0 auto}
+.contact{display:flex;gap:8px}.contact input{min-width:0}.contact button{width:90px;flex:0 0 90px;margin:0}
+.schedule{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.overlay{position:fixed;inset:0;z-index:10;background:radial-gradient(ellipse at top,#24456d,#08111f 70%);display:none;align-items:center;justify-content:center;padding:24px;text-align:center}.overlay.show{display:flex}.overlaybox{max-width:430px}.shield{font-size:43px;background:#124333;border-radius:28px;padding:20px;display:inline-block}.allowed{background:#102039;border:1px solid #354866;border-radius:16px;padding:15px;text-align:left;line-height:2;margin:18px 0}
+footer{text-align:center;color:#71819a;font-size:11px;margin:25px 0}
+</style></head><body><main>
+<div class="top"><b>SCHOOL MODE</b><span class="tag">PROTOTYPE 3.0</span></div>
+<h1>Maktabda diqqat.<br>Telefonda tartib.</h1><p class="muted">GPS, maktab rejimi, ruxsatlar va favqulodda aloqa prototipi.</p>
+
+<section class="card">
+<div class="status" id="status"><div class="orb" id="orb">◎</div><div><h2 id="title">School Mode o‘chiq</h2><p id="state">GPS hali ishga tushmagan</p></div></div>
+<div class="grid"><div class="metric"><small>Maktabgacha masofa</small><strong id="distance">—</strong></div><div class="metric"><small>GPS aniqligi</small><strong id="accuracy">—</strong></div></div>
+<button id="gps">📍 GPS kuzatuvini yoqish</button><button class="green" id="test">🧪 Test: maktabga kirish</button><button class="secondary" id="stop">Kuzatuvni to‘xtatish</button><div class="msg" id="msg">Maktab joyini saqlang. GPS uchun HTTPS va joylashuv ruxsati kerak.</div>
+</section>
+
+<section class="card"><h2>Maktab joylashuvi</h2><p class="note">Maktab hududida turganingizda GPS nuqtasini saqlang.</p><button class="secondary" id="save">📌 Hozirgi joyimni maktab deb saqlash</button><label class="row"><span>Hudud radiusi</span><b id="rv">150 m</b></label><input id="radius" type="range" min="50" max="500" step="10" value="150"><p class="note" id="school">Maktab joyi saqlanmagan.</p><button class="outline" id="clear">Maktab joyini o‘chirish</button></section>
+
+<section class="card"><h2>Ruxsat etilgan ilovalar</h2><p class="note">School Mode vaqtida ochiq qolishi kerak bo‘lgan ilovalarni belgilang. Hozircha bu faqat prototip sozlamasi.</p>
+<div class="apps">
+<label class="app"><input type="checkbox" checked>📞 Qo‘ng‘iroqlar</label>
+<label class="app"><input type="checkbox" checked>🆘 Favqulodda aloqa</label>
+<label class="app"><input type="checkbox">💬 Xabarlar</label>
+<label class="app"><input type="checkbox">📷 Kamera</label>
+<label class="app"><input type="checkbox">🌐 Brauzer</label>
+<label class="app"><input type="checkbox">📚 O‘quv ilovasi</label>
+</div><button class="secondary" id="saveApps">Ruxsatlar ro‘yxatini saqlash</button><div class="msg" id="appsMsg"></div></section>
+
+<section class="card"><h2>Favqulodda aloqa</h2><p class="note">Ishonchli kattalar yoki ota-onaning telefon raqamini kiriting. Bu prototip raqamni faqat qurilmangizda saqlaydi.</p>
+<label for="emergencyName">Kontakt nomi</label><input id="emergencyName" placeholder="Masalan: Ota yoki Ona">
+<label for="emergencyPhone">Telefon raqami</label><div class="contact"><input id="emergencyPhone" type="tel" placeholder="+998 90 123 45 67"><button id="saveContact">Saqlash</button></div><p class="note" id="contactInfo">Kontakt saqlanmagan.</p><button class="green" id="dial">📞 Qo‘ng‘iroq qilish</button>
+</section>
+
+<section class="card"><h2>Maktab vaqti</h2><p class="note">Rejalashtirilgan dars vaqti prototipda ko‘rsatiladi. GPS geofence alohida ishlaydi.</p><div class="schedule"><div><label for="start">Boshlanish</label><input id="start" type="time" value="08:00"></div><div><label for="end">Tugash</label><input id="end" type="time" value="14:00"></div></div><button class="secondary" id="saveTime">Jadvalni saqlash</button><p class="note" id="timeInfo">Dars vaqti: 08:00–14:00</p></section>
+
+<section class="card"><h2>Haqiqiy ilova haqida</h2><p class="note">Veb-sahifa boshqa Android ilovalarini bloklay olmaydi va boshqa ilovalar ustida majburiy oyna ko‘rsata olmaydi. APK bosqichida Android’ning ruxsatlari va qurilma boshqaruvi imkoniyatlarini qo‘shish kerak. To‘liq bloklash odatda maktab/ota-ona roziligi bilan boshqariladigan qurilmada sozlanadi. Favqulodda aloqa ishlashi Android siyosatiga bog‘liq.</p></section>
+<footer>School Mode · sinov versiyasi</footer></main>
+
+<div class="overlay" id="overlay"><div class="overlaybox"><div class="shield">✓</div><h1>School Mode yoqildi</h1><p class="muted">Siz maktab hududidasiz. Diqqatni darsga qarating.</p><div class="allowed"><b>Ruxsat etilgan funksiyalar</b><br>📞 Telefon qo‘ng‘iroqlari<br>🆘 Favqulodda aloqa</div><p class="note">Bu prototip oynasi; boshqa ilovalar haqiqatan bloklanmagan.</p><button class="secondary" id="back">Boshqaruvga qaytish</button></div></div>
+
+<script>
+(()=>{const $=id=>document.getElementById(id);let school=null,watch=null,last=null,test=false;
+const radius=()=>+$('radius').value;function msg(t){$('msg').textContent=t}
+function setMode(on){$('status').classList.toggle('active',on);$('title').textContent=on?'School Mode yoqildi':'School Mode o‘chiq';$('state').textContent=on?'Maktab hududi aniqlangan':'Maktab hududidan tashqaridasiz';$('orb').textContent=on?'✓':'◎';$('overlay').classList.toggle('show',on)}
+function dist(a,b){let r=x=>x*Math.PI/180,R=6371000,d1=r(b.lat-a.lat),d2=r(b.lon-a.lon),q=Math.sin(d1/2)**2+Math.cos(r(a.lat))*Math.cos(r(b.lat))*Math.sin(d2/2)**2;return 2*R*Math.atan2(Math.sqrt(q),Math.sqrt(1-q))}
+function update(){if(!last||!school||test)return;let d=dist(last,school);$('distance').textContent=Math.round(d)+' m';setMode(d<=radius())}
+function pos(p){last={lat:p.coords.latitude,lon:p.coords.longitude};$('accuracy').textContent='±'+Math.round(p.coords.accuracy)+' m';if(school)update();else msg('GPS ishlayapti. Maktabda bo‘lsangiz, joriy joyni saqlang.')}
+function err(e){msg(e.code===1?'Chrome sayt sozlamalarida Location → Allow qiling.':e.code===2?'Telefon Location sozlamasini tekshiring.':'GPS javobi kechikdi.')}
+try{let s=localStorage.getItem('sm3_school');if(s){school=JSON.parse(s);$('school').textContent='Maktab saqlandi: '+school.lat.toFixed(5)+', '+school.lon.toFixed(5)}}catch(e){}
+$('gps').onclick=()=>{test=false;if(!navigator.geolocation){msg('Brauzer GPS’ni qo‘llamaydi.');return}if(!isSecureContext){msg('HTTPS sahifani oching.');return}if(watch!==null)navigator.geolocation.clearWatch(watch);msg('GPS ruxsati kutilmoqda…');watch=navigator.geolocation.watchPosition(pos,err,{enableHighAccuracy:true,maximumAge:3000,timeout:20000})};
+$('save').onclick=()=>{if(!last){msg('Avval GPS’ni yoqing va joylashuv aniqlanishini kuting.');return}school={...last};localStorage.setItem('sm3_school',JSON.stringify(school));$('school').textContent='Maktab saqlandi: '+school.lat.toFixed(5)+', '+school.lon.toFixed(5);msg('Maktab joyi saqlandi.');update()};
+$('radius').oninput=()=>{$('rv').textContent=radius()+' m';update()};
+$('test').onclick=()=>{test=true;$('distance').textContent='TEST';$('accuracy').textContent='Simulyatsiya';setMode(true);msg('Test rejimi: maktabga kirish simulyatsiya qilindi.')};
+$('stop').onclick=()=>{if(watch!==null)navigator.geolocation.clearWatch(watch);watch=null;test=false;setMode(false);msg('GPS kuzatuvi to‘xtatildi.')};
+$('clear').onclick=()=>{school=null;localStorage.removeItem('sm3_school');$('school').textContent='Maktab joyi saqlanmagan.';$('distance').textContent='—';setMode(false);msg('Maktab joyi o‘chirildi.')};
+$('back').onclick=()=> $('overlay').classList.remove('show');
+$('saveApps').onclick=()=>{$('appsMsg').textContent='Tanlovlar saqlandi (faqat prototip ichida).'};
+$('saveContact').onclick=()=>{let n=$('emergencyName').value.trim(),p=$('emergencyPhone').value.trim();if(!p){$('contactInfo').textContent='Avval telefon raqamini kiriting.';return}localStorage.setItem('sm3_contact',JSON.stringify({n,p}));$('contactInfo').textContent='Saqlangan kontakt: '+(n||'Kontakt')+' · '+p};
+try{let c=JSON.parse(localStorage.getItem('sm3_contact')||'null');if(c){$('emergencyName').value=c.n;$('emergencyPhone').value=c.p;$('contactInfo').textContent='Saqlangan kontakt: '+(c.n||'Kontakt')+' · '+c.p}}catch(e){}
+$('dial').onclick=()=>{let p=$('emergencyPhone').value.trim();if(!p){$('contactInfo').textContent='Avval kontakt raqamini saqlang.';return}location.href='tel:'+p.replace(/[^+0-9]/g,'')};
+$('saveTime').onclick=()=>{$('timeInfo').textContent='Dars vaqti: '+$('start').value+'–'+$('end').value+' (saqlandi)'};
+})();
+</script></body></html>
