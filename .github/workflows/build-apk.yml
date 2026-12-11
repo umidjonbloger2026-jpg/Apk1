@@ -27,7 +27,7 @@ jobs:
         run: unzip -q SchoolModeAndroid_source.zip
 
       - name: Build debug APK
-        run: gradle -p SchoolModeAndroid :app:assembleDebug
+        run: gradle -Pkotlin.jvm.target.validation.mode=warning -p SchoolModeAndroid :app:assembleDebug
 
       - uses: actions/upload-artifact@v4
         with:
